@@ -30,6 +30,15 @@ restored.
 ```
 That is real output from `examples/01_remember_and_revoke.py`.
 
+## This is one layer, not the whole system
+
+Assay is a governed continual-learning stack: memory, consolidation, routing, a self-assessment probe, a
+gated self-improvement loop, and revocation. **This repository is the memory and revocation layer only** —
+roughly three of those parts. Consolidating a fact into weights and removing it exactly is what you get here.
+Capability installation, routing, the confidence probe, the promotion gate, and the successor loop are not
+included. The measured results from the wider program are linked below and clearly marked where they go
+beyond this code.
+
 ## Why this is different from RAG
 
 Retrieval puts facts in the **prompt** — you pay for them on every query, and "forgetting" means deleting a
@@ -71,7 +80,7 @@ a.revoke("tennis-feed")                         # exact removal
 a.base_residual()                               # → {'max_abs': 4.8e-07, 'relative': 4.9e-08}
 ```
 
-## What is measured, and what it costs
+## Results from the research program behind this
 
 | property | measured | the bound, stated |
 |---|---|---|
@@ -79,6 +88,12 @@ a.base_residual()                               # → {'max_abs': 4.8e-07, 'rela
 | Accumulation without forgetting | 23/23 consolidations alive across 5 generations, vs 3/11 unconstrained | plasticity declines as the protected set grows (acceptance 6→3) |
 | Revocation | revoke one source → its 8 facts die, the other 21 stay at 1.00 | numerically exact, **not** bit-identical: fuse-then-unfuse leaves ~7e-09 residual (below float32 epsilon) |
 | Cost vs retrieval | 1.00 vs ~0.10 accuracy at ~30× fewer tokens on a real repository | one task, one repo — not a general benchmark |
+
+**Which of these this package reproduces:** rows 1 and 3. `examples/01_remember_and_revoke.py` runs the
+empty-context recall and the revocation residual end to end on your own machine. Row 2 (accumulation across
+generations) uses the constraint that ships here but comes from a longer campaign the example does not run.
+**Row 4 does not come from this code at all** — the retrieval comparison uses a separate read path that is not
+part of this release. Do not read that number as a property of what you just installed.
 
 Revoking an item in the **middle** of the ledger invalidates everything consolidated after it, so that path
 replays the survivors rather than subtracting once.
