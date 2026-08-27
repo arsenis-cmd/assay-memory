@@ -1,0 +1,18 @@
+[project]
+name = "assay"
+version = "0.1.0"
+description = "Governed continual learning for local models: memory that folds into weights and revokes exactly."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+dependencies = ["mlx>=0.18", "mlx-lm>=0.19", "numpy>=1.24"]
+
+[project.urls]
+Results = "https://github.com/arsenis-cmd/assay-research"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["assay*"]

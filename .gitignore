@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+assay_state/
+smoke.log
+*.egg-info/
